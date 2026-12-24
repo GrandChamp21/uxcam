@@ -1,0 +1,29 @@
+name: UXCam
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    SWIFT_OPTIMIZATION_LEVEL: "-O"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  UXCam:
+    type: application
+    platform: iOS
+    sources:
+      - path: .
+        excludes: ["README.md", "*.yml", "build/**", "Payload/**", "*.ipa", "*.xcodeproj", "*.xcodeproj/**", ".github/**", "Info.plist"]
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: UX Deuces Cam
+        NSCameraUsageDescription: The camera reads the cards and multipliers on your video poker screen.
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.uxcam
+        CODE_SIGN_STYLE: Automatic
